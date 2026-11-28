@@ -87,4 +87,8 @@ class SentinelConfigTest {
             pool.shutdownNow();
         }
     }
+    @Test
+    void kubeSystemIsNeverActionable() {
+        assertFalse(SentinelConfig.getInstance().mayActOn("kube-system"));
+    }
 }

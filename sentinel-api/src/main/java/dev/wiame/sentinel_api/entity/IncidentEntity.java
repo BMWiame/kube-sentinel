@@ -52,4 +52,7 @@ public class IncidentEntity {
     public Instant getCreatedAt(){
         return createdAt;
     }
+    public void setStatus(IncidentStatus status){
+        this.status = status;
+    }
 }

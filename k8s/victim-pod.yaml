@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: victim
+  namespace: demo
+  labels:
+    app: victim
+spec:
+  containers:
+    - name: victim
+      image: curlimages/curl
+      command: ["sleep", "3600"]
+      securityContext:
+        runAsUser: 0
