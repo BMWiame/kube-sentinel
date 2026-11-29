@@ -1,5 +1,6 @@
 package dev.wiame.sentinel_api.controller;
 
+import dev.wiame.sentinel_api.dto.AutoResponseRequest;
 import dev.wiame.sentinel_api.dto.ScoringModeRequest;
 import dev.wiame.sentinel_api.config.SentinelConfig;
 import org.springframework.http.HttpStatus;
@@ -30,4 +31,21 @@ public class ConfigController {
         SentinelConfig.getInstance().setScoringMode(mode);
         return request;
     }
+    @PostMapping ("/auto-response")
+    public AutoResponseRequest setAutoResponse(@RequestBody AutoResponseRequest request) {
+        if (request.enabled() == null || request.dryRun() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "enabled and dryRun must be provided");
+        }
+        SentinelConfig cfg = SentinelConfig.getInstance();
+        if (request.enabled()) {
+            cfg.setDryRun(request.dryRun());     // make the mode safe first
+            cfg.setAutoResponseEnabled(true);    
+        } else {
+            cfg.setAutoResponseEnabled(false);  
+            cfg.setDryRun(request.dryRun());
+        }
+        return request;
+    }
+    
 }

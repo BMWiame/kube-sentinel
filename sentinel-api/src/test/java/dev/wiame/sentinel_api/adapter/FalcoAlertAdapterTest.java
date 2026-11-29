@@ -42,7 +42,7 @@ class FalcoAlertAdapterTest {
     @Test
     void rejectsGarbage(){
         FalcoAlertAdapter adapter = new FalcoAlertAdapter();
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(IllegalArgumentException.class, 
                 () -> adapter.adapt("this is not json"));
     }
 }

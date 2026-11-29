@@ -23,6 +23,7 @@ import dev.wiame.sentinel_api.model.SecurityEvents;
 import dev.wiame.sentinel_api.model.Severity;
 import dev.wiame.sentinel_api.repository.EventRepository;
 import dev.wiame.sentinel_api.repository.IncidentRepository;
+import dev.wiame.sentinel_api.service.ResponseService;
 
 class PersistObserverTest {
 
@@ -36,7 +37,7 @@ class PersistObserverTest {
     void setUp() throws Exception {
         eventRepository = mock(EventRepository.class);
         incidentRepository = mock(IncidentRepository.class);
-        observer = new PersistObserver(eventRepository, incidentRepository);
+        observer = new PersistObserver(eventRepository, incidentRepository, mock(ResponseService.class));
 
         // The mocked entity stands in for "a saved row that has an id".
         SecurityEventEntity saved = mock(SecurityEventEntity.class);
