@@ -15,6 +15,7 @@ spec:
       labels:
         app: sentinel-api
     spec:
+      serviceAccountName: sentinel-api
       containers:
         - name: sentinel-api
           image: sentinel-api:0.1
